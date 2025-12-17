@@ -1,0 +1,15 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Subject:</label><br>
+    <input type="text" name="subject" value="{{ todo.subject|default:'' }}" required><br><br>
+
+    <label>Notes:</label><br>
+    <textarea name="notes" required>{{ todo.notes|default:'' }}</textarea><br><br>
+
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
